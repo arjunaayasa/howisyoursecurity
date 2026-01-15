@@ -60,6 +60,25 @@ pip install -r requirements.txt
 The required packages are:
 - `requests` - HTTP library for making requests
 - `colorama` - Cross-platform colored terminal text
+- `python-dotenv` - Load environment variables from .env file
+
+### Step 5: Configure Environment Variables (Required for AI Analysis)
+
+For AI analysis functionality, you need to configure your OpenRouter API key:
+
+1. Copy the example environment file:
+```bash
+cp .env.example .env
+```
+
+2. Edit the `.env` file and add your OpenRouter API key:
+```env
+OPENROUTER_API_KEY=your_api_key_here
+```
+
+3. Get your API key from [OpenRouter](https://openrouter.ai/keys)
+
+**Note:** The `.env` file is included in `.gitignore` to protect your API key. Never commit your `.env` file to version control.
 
 ## Usage
 
@@ -205,6 +224,10 @@ The AI analysis feature uses the Trinity Mini model via OpenRouter API to provid
 - Best practices recommendations
 - Risk assessment score
 
+**Setup:**
+1. Get your API key from [OpenRouter](https://openrouter.ai/keys)
+2. Configure it in the `.env` file (see Step 5 in Installation)
+
 To enable AI analysis, use the `--ai` flag with any scan.
 
 ## Important Notes
@@ -229,6 +252,8 @@ To enable AI analysis, use the `--ai` flag with any scan.
 - Check your internet connection
 - AI analysis may timeout on slow connections
 - The tool will continue without AI if it fails
+- Ensure your `.env` file is configured with a valid OpenRouter API key
+- Verify the API key is not expired or invalid
 
 ## License
 
